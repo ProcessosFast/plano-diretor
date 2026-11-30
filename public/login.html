@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Entrar · Governança</title>
+    <style>
+      :root {
+        --red: #d21217;
+        --ink: #161c26;
+        --ink2: #33404f;
+        --muted: #6a788c;
+        --line: #dde3ea;
+        --soft: #f5f7fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(1200px 900px at 50% 6%, #fff 0%, #eef1f6 55%, #e3e8f0 100%);
+      }
+      .card {
+        width: 100%;
+        max-width: 380px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(22, 28, 38, 0.06), 0 8px 24px rgba(22, 28, 38, 0.08);
+        overflow: hidden;
+      }
+      .bar { height: 6px; background: linear-gradient(90deg, var(--red), #8f1116); }
+      .body { padding: 28px 26px 24px; }
+      .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+      .brand b { display: block; font-size: 15px; font-weight: 800; }
+      .brand span { font-size: 12px; color: var(--muted); }
+      h1 { font-size: 17px; margin: 0 0 4px; font-weight: 800; }
+      p.sub { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.5; }
+      label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 12px 0 5px; }
+      input {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        background: #fff;
+      }
+      input:focus { border-color: #1f6fb2; box-shadow: 0 0 0 3px rgba(31, 111, 178, 0.15); }
+      button {
+        width: 100%;
+        margin-top: 20px;
+        border: 0;
+        border-radius: 8px;
+        padding: 11px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #fff;
+        background: var(--ink);
+        cursor: pointer;
+      }
+      button:hover { background: var(--ink2); }
+      button:disabled { opacity: 0.5; cursor: wait; }
+      .error {
+        display: none;
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: #a91918;
+        background: #fdecec;
+        border: 1px solid #f5c2c2;
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .hint { font-size: 11.5px; color: var(--muted); margin-top: 16px; text-align: center; line-height: 1.5; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="bar"></div>
+      <div class="body">
+        <div class="brand">
+          <svg viewBox="0 0 123 120" width="30" height="29" aria-hidden="true">
+            <path d="M59.1415 119.391L0 59.5676L59.1415 0V8.9632L8.33108 59.5676L59.1415 110.683V119.391Z" fill="#7D1715" />
+            <path d="M59.1414 15.0782V8.83521L8.33105 59.5675L59.1414 110.726V103.822L15.5045 59.5675L59.1414 15.0782Z" fill="#A91918" />
+            <path d="M15.5044 59.5676L59.1414 15.0144V35.1709L34.1907 59.5676L40.7888 66.0876L63.0264 43.8713V63.3105L50.0574 75.7255L59.1414 84.3549V103.993L15.5044 59.5676Z" fill="#D21217" />
+            <path d="M63.0265 119.391L122.175 59.5676L63.0265 0V8.9632L113.844 59.5676L63.0265 110.683V119.391Z" fill="#D21217" />
+            <path d="M63.0265 15.2203V8.97021L113.844 59.5675L63.0265 110.69V103.815L106.671 59.5675L63.0265 15.2203Z" fill="#A91918" />
+            <path d="M106.671 59.5675L63.0265 15.1919V35.1709L87.9558 59.5675L72.1175 75.5195L63.0265 84.3548V103.957L106.671 59.5675Z" fill="#7D1715" />
+          </svg>
+          <div>
+            <b>Portal de Governança</b>
+            <span>Grupo FAST · acesso restrito</span>
+          </div>
+        </div>
+
+        <form id="login" hidden>
+          <h1>Entrar</h1>
+          <p class="sub">Use o e-mail e a senha cadastrados pelo administrador do portal.</p>
+          <label for="l-email">E-mail</label>
+          <input id="l-email" type="email" autocomplete="username" required />
+          <label for="l-senha">Senha</label>
+          <input id="l-senha" type="password" autocomplete="current-password" required />
+          <button type="submit">Entrar</button>
+          <div class="error"></div>
+          <p class="hint">Esqueceu a senha? Peça ao administrador do portal para redefinir.</p>
+        </form>
+
+        <form id="setup" hidden>
+          <h1>Primeiro acesso</h1>
+          <p class="sub">Nenhum usuário cadastrado ainda. Crie o acesso do administrador; depois ele cadastra os demais.</p>
+          <label for="s-nome">Nome</label>
+          <input id="s-nome" autocomplete="name" required />
+          <label for="s-email">E-mail corporativo</label>
+          <input id="s-email" type="email" autocomplete="username" placeholder="nome@fastdrywall.com.br" required />
+          <label for="s-senha">Senha (mín. 8 caracteres)</label>
+          <input id="s-senha" type="password" autocomplete="new-password" minlength="8" required />
+          <button type="submit">Criar acesso</button>
+          <div class="error"></div>
+        </form>
+
+        <p id="loading" class="sub">Carregando…</p>
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(location.search)
+      const raw = params.get('next') || '/'
+      const next = raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/login') ? raw : '/'
+
+      function bind(form, action, payload) {
+        const err = form.querySelector('.error')
+        const btn = form.querySelector('button')
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault()
+          err.style.display = 'none'
+          btn.disabled = true
+          try {
+            const res = await fetch('/api/auth?action=' + action, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload()),
+            })
+            const data = await res.json().catch(() => ({}))
+            if (!res.ok) throw new Error(data.error || 'Não foi possível entrar.')
+            location.replace(next)
+          } catch (ex) {
+            err.textContent = ex.message
+            err.style.display = 'block'
+            btn.disabled = false
+          }
+        })
+      }
+
+      const $ = (id) => document.getElementById(id)
+      bind($('login'), 'login', () => ({ email: $('l-email').value, senha: $('l-senha').value }))
+      bind($('setup'), 'setup', () => ({ nome: $('s-nome').value, email: $('s-email').value, senha: $('s-senha').value }))
+
+      fetch('/api/auth?action=status', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => {
+          $('loading').hidden = true
+          const form = d.hasUsers === false ? $('setup') : $('login')
+          form.hidden = false
+          form.querySelector('input').focus()
+        })
+        .catch(() => {
+          $('loading').hidden = true
+          $('login').hidden = false
+        })
+    </script>
+  </body>
+</html>

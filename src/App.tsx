@@ -13,6 +13,8 @@ import { MatrizRiscos } from "@/pages/MatrizRiscos"
 import { PainelImplantacao } from "@/pages/PainelImplantacao"
 import { MatrizSlas } from "@/pages/MatrizSlas"
 import { MatrizKpis } from "@/pages/MatrizKpis"
+import { PlanoAcao } from "@/pages/PlanoAcao"
+import { Usuarios } from "@/pages/Usuarios"
 
 function App() {
   return (
@@ -32,6 +34,8 @@ function App() {
           <Route path="/contratos-societarios" element={<ContratosSocietarios />} />
           <Route path="/matriz-riscos" element={<MatrizRiscos />} />
           <Route path="/implantacao" element={<PainelImplantacao />} />
+          <Route path="/plano-acao" element={<PlanoAcao />} />
+          <Route path="/acessos" element={<Usuarios />} />
           <Route path="/slas" element={<MatrizSlas />} />
           <Route path="/kpis" element={<MatrizKpis />} />
           <Route path="*" element={<Navigate to="/implantacao" replace />} />

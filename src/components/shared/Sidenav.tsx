@@ -5,11 +5,37 @@ import { Button } from "@/components/ui/button"
 import { FastMark } from "./FastMark"
 import { cn } from "@/lib/utils"
 import { useSyncStatus } from "@/lib/sharedState"
+import { logout, useCurrentUser } from "@/lib/auth"
+import { LogOut } from "lucide-react"
+
+function UserBox({ collapsed, onNav }: { collapsed: boolean; onNav: () => void }) {
+  const user = useCurrentUser()
+  if (!user) return null
+  return (
+    <div className={cn("flex items-center gap-2 border-t border-white/10 px-3.5 py-2.5 shrink-0", collapsed && "justify-center px-2")}>
+      {!collapsed && (
+        <NavLink to="/acessos" onClick={onNav} title="Acessos e senha" className="min-w-0 flex-1 group">
+          <span className="block text-[11px] font-extrabold text-white truncate group-hover:underline">{user.nome}</span>
+          <span className="block text-[10px] text-[#B7C0CC] truncate">{user.admin ? "Administrador · acessos" : "Minha senha"}</span>
+        </NavLink>
+      )}
+      <button
+        type="button"
+        title="Sair"
+        onClick={() => void logout()}
+        className="flex h-6.5 w-6.5 items-center justify-center rounded-md bg-white/10 text-white hover:bg-white/20 shrink-0"
+      >
+        <LogOut size={13} />
+      </button>
+    </div>
+  )
+}
 
 const STORAGE_KEY = "fastPortalSidenavCollapsed"
 
 const NAV_ITEMS = [
   { to: "/implantacao", label: "Painel de Implantação", ic: "%" },
+  { to: "/plano-acao", label: "Plano de Ação", ic: "PA" },
   { to: "/reunioes", label: "Reuniões do Comitê", ic: "RC" },
   { to: "/organograma", label: "Organograma", ic: "OR" },
   { to: "/receitas", label: "Mapa de Receitas", ic: "MR" },
@@ -126,6 +152,7 @@ export function Sidenav() {
           </NavLink>
         ))}
       </div>
+      <UserBox collapsed={collapsed} onNav={handleNavClick} />
       <SyncIndicator collapsed={collapsed} />
     </nav>
   )

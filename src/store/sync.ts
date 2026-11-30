@@ -4,6 +4,7 @@ import { useApprovalHistoryStore } from "./useApprovalHistoryStore"
 import { useKpiStore } from "./useKpiStore"
 import { useMeetingsStore } from "./useMeetingsStore"
 import { useOrgStore } from "./useOrgStore"
+import { usePlanoAcaoStore } from "./usePlanoAcaoStore"
 import { useReceitasStore } from "./useReceitasStore"
 import { useSlaStore } from "./useSlaStore"
 
@@ -24,6 +25,7 @@ shareStore("meetings", useMeetingsStore, {
   },
 })
 shareStore("org", useOrgStore, { companies: { kind: "list" } })
+shareStore("planoacao", usePlanoAcaoStore, { acoes: "map", novasAcoes: "map", movimentos: "map", pj: "map" })
 shareStore("receitas", useReceitasStore, { pending: "map", rateio: "map" })
 shareStore("sla", useSlaStore, { overrides: "map" })
 

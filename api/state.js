@@ -1,23 +1,11 @@
-import { Redis } from '@upstash/redis'
+import { redis, USERS_KEY } from './_lib/redis.js'
+import { readCookie, verifySession } from './_lib/session.js'
 
 // Cada store do portal vira um hash no Redis (fp:<store>), com um campo por item.
 // Assim duas pessoas editando itens diferentes ao mesmo tempo não se sobrescrevem.
 // Prefixo "fp:" permite usar o mesmo banco do portal do Paraguai (que usa "py:").
-const COLLECTIONS = ['alcadas', 'aprovacoes', 'kpi', 'meetings', 'org', 'receitas', 'sla']
+const COLLECTIONS = ['alcadas', 'aprovacoes', 'kpi', 'meetings', 'org', 'planoacao', 'receitas', 'sla']
 const INIT_KEY = 'fp:initialized'
-
-// A integração da Vercel pode criar as variáveis com prefixo (ex.: STORAGE_KV_REST_API_URL).
-function findEnv(suffixes) {
-  const name = Object.keys(process.env).find(
-    (key) => suffixes.some((suffix) => key.endsWith(suffix)) && !key.includes('READ_ONLY'),
-  )
-  return name ? process.env[name] : undefined
-}
-
-const url = findEnv(['KV_REST_API_URL', 'REDIS_REST_URL'])
-const token = findEnv(['KV_REST_API_TOKEN', 'REDIS_REST_TOKEN'])
-
-const redis = url && token ? new Redis({ url, token, automaticDeserialization: false }) : null
 
 // Sem desserialização automática o HGETALL pode vir como lista plana [campo, valor, ...].
 function entries(raw) {
@@ -71,6 +59,12 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'redis not configured', envNames: names })
   }
   try {
+    // Só quem está logado e ainda tem acesso cadastrado lê ou grava.
+    const session = await verifySession(readCookie(req.headers.cookie))
+    if (!session || !(await redis.hexists(USERS_KEY, session.e))) {
+      return res.status(401).json({ error: 'unauthorized' })
+    }
+
     if (req.method === 'GET') {
       return res.status(200).json(await readAll())
     }

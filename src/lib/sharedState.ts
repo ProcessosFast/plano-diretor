@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react"
 import type { StoreApi } from "zustand"
+import { goToLogin } from "./auth"
 
 // Estado compartilhado entre todos que abrem o portal (Redis via /api/state).
 // O persist do zustand (localStorage) continua como cache: a tela abre na hora
@@ -148,6 +149,7 @@ async function pull() {
   const startedAt = Date.now()
   try {
     const res = await fetch("/api/state", { cache: "no-store" })
+    if (res.status === 401) return goToLogin()
     if (!res.ok) throw new Error(String(res.status))
     let payload = (await res.json()) as { initialized: boolean; data: Data }
 
@@ -188,6 +190,8 @@ async function flush() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ patches }),
     })
+    // Sessão expirada (raro: dura 14 dias). Manda para o login.
+    if (res.status === 401) return goToLogin()
     if (!res.ok) throw new Error(String(res.status))
     lastLocalWrite = Date.now()
     setStatus("online")
