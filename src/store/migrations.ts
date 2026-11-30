@@ -34,6 +34,24 @@ function addEstagiariosEngenharia() {
   useOrgStore.setState({ companies, migrations: { ...state.migrations, [ESTAGIARIOS_ENGENHARIA]: true } })
 }
 
+const REMOVE_CLAUDIA_APOIO_OPS = "2026-11-remove-claudia-apoio-ops"
+
+function removeClaudiaApoioOperacoes() {
+  const state = useOrgStore.getState()
+  if (state.migrations?.[REMOVE_CLAUDIA_APOIO_OPS]) return
+
+  const companies = structuredClone(state.companies)
+  const col = companies
+    .find((c) => c.id === "engenharia")
+    ?.sections.flatMap((s) => s.cols)
+    .find((c) => c.k === "OPERAÇÕES FAST HOMES E OBRAS")
+  if (!col) return
+
+  col.people = col.people.filter((p) => !(p.ref && p.name?.trim() === "Claudia de Menezes Soares da Silva"))
+  useOrgStore.setState({ companies, migrations: { ...state.migrations, [REMOVE_CLAUDIA_APOIO_OPS]: true } })
+}
+
 export function runMigrations() {
   addEstagiariosEngenharia()
+  removeClaudiaApoioOperacoes()
 }
