@@ -151,7 +151,6 @@ export interface RevisaoPJ {
   area: string
   risco: Risco
   leitura: string
-  recomendacao: string
 }
 
 export const REVISAO_PJ: RevisaoPJ[] = [
@@ -161,7 +160,6 @@ export const REVISAO_PJ: RevisaoPJ[] = [
     area: "Fast Homes · Obras",
     risco: "alto",
     leitura: "Cargo de gestão, com rotina, equipe e subordinação. São os elementos que caracterizam vínculo de emprego.",
-    recomendacao: "Avaliar a contratação como CLT.",
   },
   {
     nome: "Milena Tiburi",
@@ -169,7 +167,6 @@ export const REVISAO_PJ: RevisaoPJ[] = [
     area: "Fast Homes · Obras",
     risco: "alto",
     leitura: "Cargo júnior pressupõe supervisão e jornada. Há outra arquiteta júnior (Karla) na mesma função como CLT.",
-    recomendacao: "Avaliar a contratação como CLT, alinhando com a função equivalente.",
   },
   {
     nome: "Jhonatan Matheus de Lima Soczek",
@@ -177,7 +174,6 @@ export const REVISAO_PJ: RevisaoPJ[] = [
     area: "Fast Homes · Obras",
     risco: "medio",
     leitura: "Pode ser PJ se trabalhar por projeto ou demanda, com autonomia e sem horário fixo.",
-    recomendacao: "Manter como PJ só se a forma de trabalho confirmar a autonomia; caso contrário, CLT.",
   },
   {
     nome: "Walter Gabriel Bareiro",
@@ -185,7 +181,6 @@ export const REVISAO_PJ: RevisaoPJ[] = [
     area: "Fast Homes · Obras",
     risco: "medio",
     leitura: "Pode ser PJ se atuar com autonomia técnica (ART própria, por obra). Se cumpre rotina e responde a gestor, o risco sobe.",
-    recomendacao: "Confirmar a forma de trabalho. Se for o responsável técnico fixo da operação, avaliar CLT.",
   },
   {
     nome: "Douglas Junior Miranda Oliveira",
@@ -193,7 +188,6 @@ export const REVISAO_PJ: RevisaoPJ[] = [
     area: "B2B · RS",
     risco: "baixo",
     leitura: "Representação comercial autônoma é um formato previsto em lei (Lei 4.886/65), desde que sem subordinação e com registro no CORE.",
-    recomendacao: "Manter como PJ, com contrato de representação passando para a Televendas (empresa do B2B).",
   },
 ]
 

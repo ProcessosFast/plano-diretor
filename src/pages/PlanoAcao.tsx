@@ -246,7 +246,7 @@ function EmpresasContratacoes() {
 
       <Section
         title="2. Revisão dos contratos PJ"
-        sub="Todos os PJ precisam ter contrato correto e assinado. Abaixo, uma primeira leitura de quem realmente se encaixa como PJ. A decisão final deve passar pelo Jurídico."
+        sub="Todos os PJ precisam ter contrato correto e assinado. Abaixo, uma primeira leitura de quem realmente se encaixa como PJ; a recomendação fica em aberto para a reunião. A decisão final deve passar pelo Jurídico."
       >
         <div className="rounded-2xl border border-line bg-white shadow-card overflow-hidden px-4 py-2">
           <Table>
@@ -302,7 +302,15 @@ function PjRow({ r }: { r: (typeof REVISAO_PJ)[number] }) {
         <Pill className={RISCO[r.risco].cls}>{RISCO[r.risco].label}</Pill>
       </TableCell>
       <TableCell className="whitespace-normal text-xs text-ink-2 align-top">{r.leitura}</TableCell>
-      <TableCell className="whitespace-normal text-xs text-ink align-top font-bold">{r.recomendacao}</TableCell>
+      <TableCell className="align-top">
+        <textarea
+          rows={2}
+          value={edit?.recomendacao ?? ""}
+          placeholder="Em aberto"
+          onChange={(e) => setPj(r.nome, { recomendacao: e.target.value })}
+          className={cn(FIELD, "resize-y leading-relaxed min-w-[200px]")}
+        />
+      </TableCell>
       <TableCell className="align-top">
         <Select value={edit?.contrato ?? "A verificar"} options={CONTRATO_PJ} onChange={(v) => setPj(r.nome, { contrato: v })} />
       </TableCell>

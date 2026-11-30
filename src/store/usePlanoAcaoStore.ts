@@ -35,6 +35,7 @@ export interface MovimentoEdit {
 export interface PjEdit {
   contrato?: ContratoPJ
   decisao?: DecisaoPJ
+  recomendacao?: string
 }
 
 interface PlanoAcaoState {
