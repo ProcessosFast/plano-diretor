@@ -172,6 +172,10 @@ async function pull() {
     if (startedAt >= lastLocalWrite && Object.keys(pending).length === 0) {
       backupLocal(local)
       applyServerData(payload.data)
+      if (!firstSyncDone) {
+        firstSyncDone = true
+        firstSyncListeners.forEach((fn) => fn())
+      }
     }
     setStatus("online")
   } catch {
@@ -230,6 +234,15 @@ export function shareStore<S extends object>(name: string, store: StoreApi<S>, f
     binding.last = next
     if (Object.keys(patch).length) queue(name, patch)
   })
+}
+
+let firstSyncDone = false
+const firstSyncListeners: (() => void)[] = []
+
+/** Roda uma vez, logo depois que os dados do banco foram carregados na tela. */
+export function onFirstSync(fn: () => void) {
+  if (firstSyncDone) fn()
+  else firstSyncListeners.push(fn)
 }
 
 export function startSharedSync() {

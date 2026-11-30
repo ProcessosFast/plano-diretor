@@ -1,4 +1,5 @@
-import { shareStore, startSharedSync } from "@/lib/sharedState"
+import { onFirstSync, shareStore, startSharedSync } from "@/lib/sharedState"
+import { runMigrations } from "./migrations"
 import { useAlcadasStore } from "./useAlcadasStore"
 import { useApprovalHistoryStore } from "./useApprovalHistoryStore"
 import { useKpiStore } from "./useKpiStore"
@@ -24,9 +25,10 @@ shareStore("meetings", useMeetingsStore, {
     },
   },
 })
-shareStore("org", useOrgStore, { companies: { kind: "list" } })
+shareStore("org", useOrgStore, { companies: { kind: "list" }, migrations: "map" })
 shareStore("planoacao", usePlanoAcaoStore, { acoes: "map", novasAcoes: "map", movimentos: "map", pj: "map" })
 shareStore("receitas", useReceitasStore, { pending: "map", rateio: "map" })
 shareStore("sla", useSlaStore, { overrides: "map" })
 
+onFirstSync(runMigrations)
 startSharedSync()

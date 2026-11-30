@@ -4,6 +4,8 @@ import { COMPANIES as INITIAL_COMPANIES, type Company } from "@/data/orgdata"
 
 interface OrgState {
   companies: Company[]
+  /** Ajustes automáticos já aplicados no banco (para rodarem uma vez só). */
+  migrations: Record<string, boolean>
   editing: boolean
   toggleEditing: () => void
   setPersonField: (
@@ -36,6 +38,7 @@ export const useOrgStore = create<OrgState>()(
   persist(
     (set, get) => ({
       companies: structuredClone(INITIAL_COMPANIES),
+      migrations: {},
       editing: false,
 
       toggleEditing: () => set((s) => ({ editing: !s.editing })),
@@ -92,6 +95,6 @@ export const useOrgStore = create<OrgState>()(
         download("organograma.csv", "﻿" + rows.join("\n"), "text/csv;charset=utf-8")
       },
     }),
-    { name: "fastPortalOrg", partialize: (s) => ({ companies: s.companies }) }
+    { name: "fastPortalOrg", partialize: (s) => ({ companies: s.companies, migrations: s.migrations }) }
   )
 )
