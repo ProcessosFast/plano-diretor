@@ -125,9 +125,9 @@ export const MOVIMENTOS: Movimento[] = [
     departamentos: ["Fast Homes - Obras"],
     empresaAtual: "RUCHE",
     situacao: "manter",
-    destino: "Permanece na Ruche, que passa a ter um novo nome (a definir)",
+    destino: "Permanece na Ruche, com novo nome e sócio(s) a definir",
     observacao:
-      "Exige alteração do contrato social da Ruche (nova razão social) registrada na JUCERJA. Os PJ deste grupo estão na revisão de contratos PJ abaixo.",
+      "Exige alteração do contrato social da Ruche (nova razão social e quadro societário) registrada na JUCERJA. O sócio da empresa ainda não está definido. Os PJ deste grupo estão na revisão de contratos PJ abaixo.",
     filtro: (p) => p.departamento === "Fast Homes - Obras",
   },
   {
@@ -135,10 +135,10 @@ export const MOVIMENTOS: Movimento[] = [
     titulo: "Fast Homes · Comercial",
     departamentos: ["Fast Homes - Comercial"],
     empresaAtual: "RUCHE",
-    situacao: "definir",
-    destino: "Destino a definir na reunião",
+    situacao: "sugestao",
+    destino: "Nova empresa comercial Fast Homes (a criar, sócio(s) a definir)",
     observacao:
-      "7 CLT na Ruche e a Renata (Gerente Regional) recebendo pró-labore pela Park. Precisa decidir se o time fica na Ruche (com o novo nome) junto com Obras ou vai para outra empresa.",
+      "Hoje são 7 CLT na Ruche e a Renata (Gerente Regional) recebendo pró-labore pela Park. É preciso criar a empresa comercial Fast Homes para contratar o time. O sócio da nova empresa ainda não está definido.",
     filtro: (p) => p.departamento === "Fast Homes - Comercial",
   },
 ]
@@ -208,6 +208,11 @@ export const PONTOS_ATENCAO: PontoAtencao[] = [
       "A listagem mostra a Renata recebendo pró-labore e o Leandro como cotista. Pró-labore só cabe a sócio administrador. É preciso confirmar se os dois constam no contrato social e se isso continua fazendo sentido.",
   },
   {
+    titulo: "Sócios ainda não definidos",
+    texto:
+      "Nem a Ruche (que vai mudar de nome) nem a nova empresa comercial Fast Homes têm sócio definido. Sem essa definição não dá para registrar a alteração da Ruche nem abrir a nova empresa, e as transferências do time Fast Homes ficam paradas.",
+  },
+  {
     titulo: "Park fica sem funcionários",
     texto:
       "Se as sugestões forem aprovadas, todo o time sai da Park. É preciso decidir o destino da empresa: manter só como indústria, reativar outra atividade ou encerrar.",
@@ -245,9 +250,10 @@ export interface Acao {
 export const ACOES: Acao[] = [
   { id: 1, frente: "Societário", acao: "Levantar o contrato social atualizado da Park e confirmar o quadro societário (Renata e Leandro).", responsavel: "A definir", prazo: "A definir" },
   { id: 2, frente: "Societário", acao: "Atualizar a Park de EIRELI para Sociedade Limitada Unipessoal (ou Ltda, se houver mais sócios).", responsavel: "A definir", prazo: "A definir" },
-  { id: 3, frente: "Societário", acao: "Definir o novo nome da Ruche e registrar a alteração contratual na JUCERJA.", responsavel: "A definir", prazo: "A definir" },
+  { id: 3, frente: "Societário", acao: "Definir o novo nome e o(s) sócio(s) da Ruche e registrar a alteração contratual na JUCERJA.", responsavel: "A definir", prazo: "A definir" },
+  { id: 13, frente: "Societário", acao: "Criar a empresa comercial Fast Homes: definir sócio(s), nome, objeto social/CNAE e sede, e registrar o contrato social.", responsavel: "A definir", prazo: "A definir" },
   { id: 4, frente: "Decisão", acao: "Decidir o destino do time de Franquias da Park: empresa comercial do Leandro ou Supply.", responsavel: "A definir", prazo: "A definir" },
-  { id: 5, frente: "Decisão", acao: "Decidir o destino do time Fast Homes Comercial (Ruche e Renata).", responsavel: "A definir", prazo: "A definir" },
+  { id: 5, frente: "Decisão", acao: "Definir quem serão os sócios da Ruche (novo nome) e da nova empresa comercial Fast Homes.", responsavel: "A definir", prazo: "A definir" },
   { id: 6, frente: "Decisão", acao: "Decidir o destino da Park depois da saída dos funcionários.", responsavel: "A definir", prazo: "A definir" },
   { id: 7, frente: "Contratações", acao: "Validar com a contabilidade a transferência do B2B para a Televendas (folha, enquadramento e CNAE).", responsavel: "A definir", prazo: "A definir" },
   { id: 8, frente: "Contratações", acao: "Definir com o DP a forma das transferências e montar o cronograma de movimentação.", responsavel: "A definir", prazo: "A definir" },

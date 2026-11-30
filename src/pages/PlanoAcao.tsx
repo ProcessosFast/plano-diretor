@@ -335,7 +335,7 @@ function AcoesTable() {
 
   const extras = Object.values(novas).sort((a, b) => a.criadaEm.localeCompare(b.criadaEm))
   const todas = [
-    ...ACOES.map((a) => ({ key: String(a.id), n: a.id, frente: a.frente, acao: a.acao, nova: false, ...acoes[String(a.id)] })),
+    ...ACOES.map((a, i) => ({ key: String(a.id), n: i + 1, frente: a.frente, acao: a.acao, nova: false, ...acoes[String(a.id)] })),
     ...extras.map((a, i) => ({ ...a, key: a.id, n: ACOES.length + i + 1, nova: true })),
   ]
   const concluidas = todas.filter((a) => a.status === "Concluído").length
